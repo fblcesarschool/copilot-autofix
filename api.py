@@ -13,9 +13,9 @@ def get_user():
     conn = sqlite3.connect('users.db')
     cursor = conn.cursor()
     
-    query = "SELECT * FROM users WHERE id = " + user_id
+    query = "SELECT * FROM users WHERE id = ?"
     
-    cursor.execute(query)
+    cursor.execute(query, (user_id,))
     result = cursor.fetchone()
     
     conn.close()
@@ -36,9 +36,9 @@ def search_users():
     conn = sqlite3.connect('users.db')
     cursor = conn.cursor()
     
-    query = "SELECT * FROM users WHERE name LIKE '%" + search_term + "%'"
+    query = "SELECT * FROM users WHERE name LIKE ?"
     
-    cursor.execute(query)
+    cursor.execute(query, (f"%{search_term}%",))
     results = cursor.fetchall()
     
     conn.close()
